@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OMS Visual QC & Agreement Inspector</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="brand"><span class="brandmark">47</span><div><h1>OMS Visual QC <span>& Agreement Inspector</span></h1><p>Day22 · L2 · Nhóm 47 · class-b</p></div></div><div class="localbadge">● Local only <span>Ảnh và XML ở trên máy này</span></div></header>
+<div class="limits"><strong>Independent không phải gold.</strong><span>Agreement không phải accuracy.</span><span>Checker sạch không chứng minh nhãn đúng.</span><span>Reviewer phải quan sát ảnh và quyết định.</span></div>
+<div id="error" role="alert" hidden></div>
+<div class="workspace">
+<aside class="images-panel"><div class="section-heading"><h2>Ảnh class-b</h2><span id="image-count" class="count"></span></div><label class="sr-only" for="search">Lọc tên ảnh</label><input id="search" type="search" placeholder="Tìm wb08, wb13…" autocomplete="off"><p id="pending-summary" class="muted"></p><nav id="image-list" aria-label="Chọn ảnh"></nav><div class="sidebar-note"><strong>Seat theo vị trí hông</strong><p>S3: trái ảnh · S4: giữa · S5: phải ảnh. Camera không nhìn S1/S2.</p><p>Ảnh chưa nhận được ghi pending, không coi là annotation trống.</p></div></aside>
+<main>
+<div class="main-title"><div><p class="eyebrow">VISUAL REVIEW</p><h2 id="image-title">Đang đọc dữ liệu…</h2></div><div class="image-nav"><button id="previous" aria-label="Ảnh trước">←</button><button id="next" aria-label="Ảnh tiếp">→</button></div></div>
+<div id="coverage" class="coverage"></div>
+<div class="toolbar"><label>Primary <select id="primary-phase"><option value="before">BEFORE</option><option value="after" disabled>AFTER</option></select></label><label>Independent <select id="independent-phase"><option value="before">BEFORE</option><option value="after" disabled>AFTER</option></select></label><span class="muted">Thay đổi XML / hết bất đồng không tự xác nhận fixed.</span></div>
+<div class="toolbar"><div class="modes" role="group" aria-label="Chế độ xem"><button data-mode="primary">Primary</button><button data-mode="independent">Independent</button><button data-mode="overlay" class="active" aria-pressed="true">Overlay</button><button data-mode="side">Side by side</button></div><div class="toggles"><label><input id="show-boxes" type="checkbox" checked>Boxes</label><label><input id="show-pose" type="checkbox" checked>Pose</label><label><input id="show-ids" type="checkbox" checked>ID điểm</label><label>Zoom <input id="zoom" type="range" min="100" max="250" value="100" step="25"></label></div></div>
+<div class="legend"><span><i class="solid"></i>Primary</span><span><i class="dashed"></i>Independent</span><span class="person-key">■ person</span><span class="seat-key">■ child_seat</span><span class="item-key">■ item</span><span>● visible</span><span>◇ occluded</span><span>outside: không vẽ, xem bảng</span></div>
+<div id="viewer" class="viewer" aria-label="Ảnh và annotation"></div>
+<p class="muted view-help">Kéo thanh cuộn khi zoom. Bấm box hoặc skeleton để xem thuộc tính. Pose: ID chẵn bên phải ảnh, ID lẻ bên trái ảnh; mũi ID 1.</p>
+<div id="identity-warnings"></div>
+<details class="panel" id="round-evidence" open><summary>Hàng đợi thay đổi & bằng chứng chưa phân xử</summary><div id="round-queue"></div></details>
+<section class="panel"><div class="section-heading"><h2>OMS · Matching & attributes</h2><span class="muted">IoU ghép ≥0,50 · ngưỡng theo kích thước mỗi bên</span></div><div id="box-results"></div></section>
+<section class="panel"><div class="section-heading"><h2>Pose · Cùng ảnh, cùng seat</h2><span class="muted">visible ±5 px · occluded ±20 px / trục</span></div><div id="pose-results"></div></section>
+<details class="panel" open><summary>Labels & thuộc tính của annotation</summary><div id="annotation-details"></div></details>
+<section class="panel"><h2>Checker issues.csv</h2><div id="checker-results"></div></section>
+<details class="panel"><summary>Nguồn và phạm vi dữ liệu</summary><pre id="source-info"></pre><p class="muted">Công cụ chỉ ghi tiến độ reviewer; không chỉnh XML hoặc CVAT.</p></details>
+</main>
+<aside class="review-panel"><div class="section-heading"><h2>Review thủ công</h2><span class="count" id="saved-count">0</span></div><p class="muted">Chọn vấn đề, quan sát ảnh, rồi tự ghi nhận quyết định của bạn.</p>
+<form id="review-form">
+<label for="problem">Vấn đề cần xem</label><select id="problem"></select>
+<label for="issue">Mô tả vấn đề <span>*</span></label><textarea id="issue" rows="3" required maxlength="6000"></textarea>
+<label for="comment">Nhận xét sau khi quan sát ảnh</label><textarea id="comment" rows="3" maxlength="6000" placeholder="Ghi điều bạn thực sự quan sát được…"></textarea>
+<label for="status">Trạng thái <span>*</span></label><select id="status" required><option value="">— Bạn chọn trạng thái —</option><option value="open">open — còn chờ xử lý</option><option value="confirmed">confirmed — reviewer xác nhận vấn đề</option><option value="ignored">ignored — bỏ qua, cần lý do</option><option value="fixed">fixed — reviewer xác nhận đã sửa</option></select>
+<label for="reason">Lý do / bằng chứng bạn đã kiểm <span>*</span></label><textarea id="reason" rows="3" required maxlength="6000"></textarea>
+<label for="reviewer">Reviewer <span>*</span></label><input id="reviewer" required maxlength="200" placeholder="Họ tên người thực sự kiểm tra">
+<div class="form-actions"><button id="save" class="primary" type="submit">Lưu review của tôi</button><button id="new-review" type="button">Bản ghi mới</button></div><p id="save-message" role="status" class="muted">Chưa lưu quyết định nào.</p>
+</form>
+<div class="review-tools"><a class="button" href="/api/review-log.csv" download="review_log.csv">Xuất review_log.csv</a><button id="reload-progress">Tải lại tiến độ</button></div><p class="muted small">CSV: image, issue, status, reason, reviewer. Nhận xét được nối vào reason. File tải về không ghi đè qc/review_log.csv.</p>
+<h3>Tiến độ đã lưu</h3><div id="saved-reviews"></div><p class="muted small" id="dataset-info"></p>
+</aside>
+</div>
+<footer>OMS Visual QC & Agreement Inspector · Không inference · Không tự gán nhãn · Không tự xác nhận QC</footer>
+</body></html>

@@ -1,0 +1,9 @@
+item,question,answer,evidence,reviewer
+1,Mọi person kể cả trẻ đã có box?,yes,"Phạm Hải cùng nhóm xác nhận đã QC đủ person; đối chiếu BEFORE/AFTER, gồm person trẻ bổ sung ở d22_wb13.jpg.",Phạm Hải
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,"Phạm Hải cùng nhóm xác nhận đủ child_seat, kể cả ghế trống; gồm ghế bổ sung ở d22_wb15.jpg.",Phạm Hải
+3,Seat đúng seat map và trùng ghế có lý do?,yes,"Phạm Hải cùng nhóm xác nhận yes. Bản mới HA_oms_after (2).xml: child_seat wb15=S5, wb20 có S3/S5; đã đối chiếu thay đổi với bản trước và giữ nguyên BEFORE. Xem review_log.csv.",Phạm Hải
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,"Phạm Hải cùng nhóm xác nhận age/can_review; HA_oms_after (1).xml giữ age=child và bật can_review=true ở wb13/S3, wb18/S3, wb20/S5; checker không còn R_CHILD_REVIEW_FLAG.",Phạm Hải
+5,Belt khớp bằng chứng nhìn thấy?,yes,"Phạm Hải cùng nhóm xác nhận belt có bằng chứng sau đối chiếu ảnh; giữ fastened/not_fastened/unknown theo ảnh, không suy từ occluded.",Phạm Hải
+6,Item đủ cỡ và không phải bộ phận xe?,yes,"Phạm Hải cùng nhóm xác nhận item hợp lệ, không phải bộ phận xe; đối chiếu ảnh class-b và bản AFTER.",Phạm Hải
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,Phạm Hải cùng nhóm xác nhận biên box/occluded và yêu cầu sửa tiếp. HUNG_oms_after_r02.xml đổi child_seat/S3 wb08 occluded true→false; bản Hạ cập nhật giữ nguyên tọa độ khi sửa seat. Không suy occluded chỉ từ việc có trẻ ngồi.,Phạm Hải
+8,Đã lưu và export XML đủ thuộc tính?,yes,"Phạm Hải chịu trách nhiệm chốt cùng nhóm; kiểm XML/manifest/SHA của exports/before, exports/after; 20 OMS/8 Pose, 17 ID mỗi skeleton; reports/after/summary.json: 0 ERROR.",Phạm Hải
